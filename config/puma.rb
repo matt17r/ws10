@@ -31,7 +31,7 @@ threads threads_count, threads_count
 # 3010 matches the puma-dev allocation for ws10 and the production systemd unit.
 # Production is only reached through the Cloudflare tunnel on the same host.
 if ENV["RAILS_ENV"] == "production"
-  port ENV.fetch("PORT", 3010), "127.0.0.1"
+  port ENV.fetch("PORT", 3010), "localhost"
 else
   port ENV.fetch("PORT", 3010)
 end

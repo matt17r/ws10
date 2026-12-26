@@ -51,7 +51,7 @@ namespace :deploy do
 
   after :restart_puma, :check_health do
     on roles(:web) do
-      execute "for i in $(seq 1 15); do curl -sf http://127.0.0.1:3010/up > /dev/null && exit 0; sleep 1; done; exit 1"
+      execute "for i in $(seq 1 15); do curl -sf http://localhost:3010/up > /dev/null && exit 0; sleep 1; done; exit 1"
     end
   end
 end
