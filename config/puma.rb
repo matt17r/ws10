@@ -29,7 +29,12 @@ threads threads_count, threads_count
 
 # Specifies the `port` that Puma will listen on to receive requests.
 # 3010 matches the puma-dev allocation for ws10 and the production systemd unit.
-port ENV.fetch("PORT", 3010)
+# Production is only reached through the Cloudflare tunnel on the same host.
+if ENV["RAILS_ENV"] == "production"
+  port ENV.fetch("PORT", 3010), "127.0.0.1"
+else
+  port ENV.fetch("PORT", 3010)
+end
 
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart
