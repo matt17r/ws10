@@ -10,7 +10,7 @@ class FinishTimesController < ApplicationController
   end
 
   def import
-    if params[:file].present?
+    if params[:file].respond_to?(:path)
       created = 0
       skipped = 0
       errors = 0

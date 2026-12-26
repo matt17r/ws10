@@ -85,7 +85,7 @@ class ResultsController < ApplicationController
     if skipped.empty?
       redirect_to dashboard_path, notice: "Linked #{created.count} results successfully."
     else
-      skipped_list = skipped.map { |s| "<li>#{s}</li>" }.join
+      skipped_list = skipped.map { |s| "<li>#{ERB::Util.html_escape(s)}</li>" }.join
       redirect_to dashboard_path, alert: "Linked #{created.count} results. Skipped:<ul class='list-disc ml-5 mt-1'>#{skipped_list}</ul>"
     end
   end

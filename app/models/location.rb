@@ -10,11 +10,11 @@ class Location < ApplicationRecord
   validates :subtitle, presence: true
   validates :full_address, presence: true
   validates :start_point_description, presence: true
-  validates :google_maps_url, presence: true, format: { with: URI::DEFAULT_PARSER.make_regexp }
-  validates :apple_maps_url, presence: true, format: { with: URI::DEFAULT_PARSER.make_regexp }
+  validates :google_maps_url, presence: true, format: { with: WebAddress::FORMAT }
+  validates :apple_maps_url, presence: true, format: { with: WebAddress::FORMAT }
   validates :facilities, presence: true
   validates :course_description, presence: true
-  validates :strava_route_url, presence: true, format: { with: URI::DEFAULT_PARSER.make_regexp }
+  validates :strava_route_url, presence: true, format: { with: WebAddress::FORMAT }
   validates :strava_embed_id, presence: true
   validates :strava_map_hash, presence: true
   validate :gpx_file_is_gpx_and_small_enough

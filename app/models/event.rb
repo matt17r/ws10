@@ -24,10 +24,10 @@ class Event < ApplicationRecord
   normalizes :notice, with: -> { _1.presence }
 
   validates :date, presence: true
-  validates :facebook_url, format: { with: URI::DEFAULT_PARSER.make_regexp, allow_blank: true }
+  validates :facebook_url, format: { with: WebAddress::FORMAT, allow_blank: true }
   validates :notice, presence: true, allow_nil: true
   validates :number, numericality: { only_integer: true, greater_than: 0 }
-  validates :strava_url, format: { with: URI::DEFAULT_PARSER.make_regexp, allow_blank: true }
+  validates :strava_url, format: { with: WebAddress::FORMAT, allow_blank: true }
 
   def self.next_event
     where("date >= ?", Date.today).order(:date).first

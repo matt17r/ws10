@@ -60,15 +60,6 @@
         </label>
         <div data-password-toggle-target="fields" class="hidden">
           <div class="my-5">
-            <%= form.label :current_password, class: "block text-sm/6 font-medium #{@user.errors[:password].present? ? "text-red-600" : "text-gray-900"}" %>
-            <%= form.password_field :current_password, required: true, autocomplete: "current-password", placeholder: "Enter your current password", maxlength: 72, class: "block shadow rounded-md border #{@user.errors[:password].present? ? "border-red-500" : "border-gray-400"} px-3 py-2 mt-2 w-full" %>
-            <% if @user.errors[:password].present? %>
-              <p class="mt-1 text-sm text-red-600">
-                <%= @user.errors.full_messages_for(:password).join(", ") %>
-              </p>
-            <% end %>
-          </div>
-          <div class="my-5">
             <%= form.label :password, class: "block text-sm/6 font-medium #{@user.errors[:password].present? ? "text-red-600" : "text-gray-900"}" %>
             <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter a new password", maxlength: 72, class: "block shadow rounded-md border #{@user.errors[:password].present? ? "border-red-500" : "border-gray-400"} px-3 py-2 mt-2 w-full" %>
             <% if @user.errors[:password].present? %>
@@ -87,6 +78,17 @@
             <% end %>
           </div>
         </div>
+      </div>
+
+      <div class="my-5">
+        <%= form.label :current_password, class: "block text-sm/6 font-medium #{@user.errors[:current_password].present? ? "text-red-600" : "text-gray-900"}" %>
+        <p class="text-sm text-gray-500">Only needed to change your email address or password.</p>
+        <%= form.password_field :current_password, autocomplete: "current-password", placeholder: "Enter your current password", maxlength: 72, class: "block shadow rounded-md border #{@user.errors[:current_password].present? ? "border-red-500" : "border-gray-400"} px-3 py-2 mt-2 w-full" %>
+        <% if @user.errors[:current_password].present? %>
+          <p class="mt-1 text-sm text-red-600">
+            <%= @user.errors.full_messages_for(:current_password).join(", ") %>
+          </p>
+        <% end %>
       </div>
 
       <div class="col-span-6 sm:flex sm:items-center sm:gap-4 mt-10">

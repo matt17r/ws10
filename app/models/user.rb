@@ -14,13 +14,16 @@ class User < ApplicationRecord
   has_many :user_badges, dependent: :destroy
   has_many :badges, through: :user_badges
 
-  generates_token_for :user_confirmation, expires_in: 1.hour
+  generates_token_for :user_confirmation, expires_in: 1.hour do
+    confirmed_at
+  end
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :name, :display_name, :emoji, with: ->(value) { value.strip }
 
   validates :name, :display_name, :emoji, presence: true
   validates :email_address, format: { with: URI::MailTo::EMAIL_REGEXP }, presence: true, uniqueness: true
+  validates :password, length: { minimum: 8 }, allow_nil: true
   validate :emoji_must_be_single_emoji
 
   scope :with_activity, -> {

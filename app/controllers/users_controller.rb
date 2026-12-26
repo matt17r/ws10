@@ -56,21 +56,22 @@ class UsersController < ApplicationController
   end
 
   def update
-    @user.assign_attributes(user_params)
+    @user.assign_attributes(user_params.except(:current_password, :password, :password_confirmation))
     @show_password_fields = params[:change_password].present?
 
-    if @show_password_fields
-      unless User.authenticate_by(email_address: user_params[:email_address], password: user_params[:current_password])
-        @user.errors.add(:current_password, "is incorrect")
-        flash.now[:alert] = "Your current password is incorrect."
-        return render :edit, status: :unprocessable_entity
-      end
+    if (@show_password_fields || @user.email_address_changed?) && !@user.authenticate(user_params[:current_password].to_s)
+      @user.errors.add(:current_password, "is incorrect")
+      flash.now[:alert] = "Your current password is incorrect."
+      return render :edit, status: :unprocessable_entity
     end
+
+    @user.assign_attributes(user_params.slice(:password, :password_confirmation)) if @show_password_fields
 
     newsletter_opt_in_changed = @user.newsletter_opt_in_changed?
     newsletter_opting_in = @user.newsletter_opt_in?
 
     if @user.save
+      sign_out_other_sessions if @user.saved_change_to_password_digest?
       if newsletter_opt_in_changed
         if newsletter_opting_in
           NewsletterSubscribeJob.perform_later(@user.id)
@@ -86,6 +87,10 @@ class UsersController < ApplicationController
   end
 
   private
+
+  def sign_out_other_sessions
+    @user.sessions.where.not(id: Current.session.id).destroy_all
+  end
 
   def set_current_user
     @user = Current.user

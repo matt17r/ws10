@@ -1,5 +1,5 @@
 class ConfirmationsController < ApplicationController
-  allow_unauthenticated_access
+  allow_unauthenticated_access only: :show
 
   def create
     Current.user.send_confirmation_email

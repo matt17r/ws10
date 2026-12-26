@@ -1,5 +1,6 @@
 class FinishPositionsController < ApplicationController
   allow_unauthenticated_access only: [ :show_claim, :claim ]
+  rate_limit to: 60, within: 1.minute, only: [ :show_claim, :claim, :claim_for_friend ], with: -> { head :too_many_requests }
 
   def show_claim
     parse_token!

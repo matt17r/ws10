@@ -1,5 +1,6 @@
 class RegistrationsController < ApplicationController
   allow_unauthenticated_access
+  rate_limit to: 10, within: 10.minutes, only: :create, with: -> { redirect_to root_url, alert: "Try again later" }
   before_action :validate_cloudflare_turnstile, only: [ :create ] if Rails.env.production?
   rescue_from RailsCloudflareTurnstile::Forbidden, with: :forbidden_turnstile
 
