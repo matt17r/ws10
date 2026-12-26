@@ -24,6 +24,7 @@ set :rbenv_ruby, File.read(".ruby-version").strip
 # Bundler: install without dev/test gems, and store vendor/bundle in shared/
 set :bundle_without, %w[development test]
 set :bundle_path, -> { shared_path.join("bundle") }
+set :bundle_version, 4
 
 # Asset compilation: Tailwind needs a full asset compile
 set :assets_prefix, "assets"
