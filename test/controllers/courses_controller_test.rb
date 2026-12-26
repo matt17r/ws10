@@ -13,6 +13,8 @@ class CoursesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "show displays next event badge when applicable" do
+    travel_to Date.new(2026, 6, 1)
+
     # Create a future event for testing
     future_event = Event.create!(
       number: 999,
