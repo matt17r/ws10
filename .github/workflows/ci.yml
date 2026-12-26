@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   scan_ruby:
     runs-on: ubuntu-latest
@@ -94,6 +97,7 @@ jobs:
         env:
           RAILS_ENV: test
           # REDIS_URL: redis://localhost:6379/0
+        shell: bash
         run: |
           bin/rails db:test:prepare test test:system | tee test_output.log
           if grep -q "0 runs, 0 assertions" test_output.log; then
